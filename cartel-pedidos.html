@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Últimos Pedidos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #0f0f0f;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .cartel {
+    width: 100%;
+    max-width: 420px;
+    background: #161616;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 8px 48px rgba(0,0,0,.7);
+    border: 1px solid rgba(255,255,255,.06);
+  }
+
+  /* Header con gradiente fuerte */
+  .header {
+    background: linear-gradient(135deg, #ff3e8a 0%, #ff6e00 55%, #ffd000 100%);
+    padding: 32px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(255,255,255,.15) 0%, transparent 60%);
+  }
+
+  .emoji-top {
+    font-size: 2.8rem;
+    line-height: 1;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    animation: bounce 1.2s infinite alternate ease-in-out;
+  }
+
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-6px); }
+  }
+
+  .header-tag {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.85);
+    background: rgba(0,0,0,.2);
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    color: #fff;
+    letter-spacing: .04em;
+    line-height: 1;
+    text-shadow: 0 2px 12px rgba(0,0,0,.3);
+    position: relative;
+    z-index: 1;
+  }
+
+  .header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: rgba(255,255,255,.9);
+    letter-spacing: .08em;
+    margin-top: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Categorías */
+  .cats {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .cat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    transition: background .2s;
+  }
+
+  .cat:last-child { border-bottom: none; }
+
+  .cat-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cat:nth-child(1) .cat-icon { background: rgba(255,62,138,.18); }
+  .cat:nth-child(2) .cat-icon { background: rgba(255,110,0,.18); }
+  .cat:nth-child(3) .cat-icon { background: rgba(255,208,0,.18); }
+
+  .cat-text { flex: 1; }
+
+  .cat-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: #fff;
+    letter-spacing: .05em;
+    line-height: 1;
+  }
+
+  .cat-sub {
+    font-size: .72rem;
+    color: #666;
+    font-weight: 600;
+    margin-top: 3px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+
+  .cat-arrow {
+    font-size: 1rem;
+    color: #444;
+  }
+
+  /* Footer */
+  .footer {
+    background: linear-gradient(135deg, #ff3e8a 0%, #ff6e00 55%, #ffd000 100%);
+    padding: 16px 24px;
+    text-align: center;
+  }
+
+  .footer p {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: #fff;
+    letter-spacing: .12em;
+    text-shadow: 0 1px 6px rgba(0,0,0,.3);
+  }
+</style>
+</head>
+<body>
+
+<div class="cartel">
+
+  <div class="header">
+    <div class="emoji-top">🛒</div>
+    <div class="header-tag">¡Atención!</div>
+    <h1>ARRANCAMOS A TOMAR</h1>
+    <h2>LOS ÚLTIMOS PEDIDOS PARA MAÑANA</h2>
+  </div>
+
+  <div class="cats">
+
+    <div class="cat">
+      <div class="cat-icon">👗</div>
+      <div class="cat-text">
+        <div class="cat-name">Indumentaria</div>
+        <div class="cat-sub">Ropa · Calzado · Accesorios</div>
+      </div>
+      <span class="cat-arrow">›</span>
+    </div>
+
+    <div class="cat">
+      <div class="cat-icon">🏠</div>
+      <div class="cat-text">
+        <div class="cat-name">Bazar</div>
+        <div class="cat-sub">Hogar · Cocina · Deco</div>
+      </div>
+      <span class="cat-arrow">›</span>
+    </div>
+
+    <div class="cat">
+      <div class="cat-icon">🛍️</div>
+      <div class="cat-text">
+        <div class="cat-name">De Todo</div>
+        <div class="cat-sub">Variedad · Ofertas · Más</div>
+      </div>
+      <span class="cat-arrow">›</span>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>¡No te quedes sin el tuyo! 🔥</p>
+  </div>
+
+</div>
+
+</body>
+</html>
